@@ -4,6 +4,8 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.nbt.NbtList;
 import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.command.permission.Permission;
+import net.minecraft.command.permission.PermissionLevel;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
@@ -103,7 +105,7 @@ public class CustomStatisticsAugment implements Augment.Global {
      */
     public List<CustomStatistic> getCustomStatistics(ServerCommandSource serverCommandSource, CustomStatisticPertainability pertainability) {
         // If pertainability is all, just put them all on there.
-        if (pertainability == CustomStatisticPertainability.ALL || serverCommandSource.hasPermissionLevel(1))
+        if (pertainability == CustomStatisticPertainability.ALL || serverCommandSource.getPermissions().hasPermission(new Permission.Level(PermissionLevel.fromLevel(1))))
             return getCustomStatistics();
 
         // Prepare returned list and get server player.

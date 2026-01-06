@@ -41,7 +41,9 @@ def constructVersion(baseVersion) {
 	return result
 }
 
-archivesBaseName = project.archives_base_name
+base {
+	archivesName = project.archives_base_name
+}
 version = constructVersion(baseVersion)
 group = baseGroup
 
@@ -142,7 +144,7 @@ java {
 
 jar {
 	from("LICENSE") {
-		rename { "${it}_${project.archivesBaseName}"}
+		rename { "${it}_${project.archives_base_name}"}
 	}
 }
 

@@ -5,6 +5,8 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.command.argument.ScoreHolderArgumentType;
+import net.minecraft.command.permission.Permission;
+import net.minecraft.command.permission.PermissionLevel;
 import net.minecraft.item.ItemStack;
 import net.minecraft.scoreboard.ScoreHolder;
 import net.minecraft.server.command.ServerCommandSource;
@@ -384,7 +386,7 @@ public class Commands {
         stats_add_key.setType(StringArgumentType.string());
         stats_add_name.setType(StringArgumentType.string());
         stats_add_owner.setType(ScoreHolderArgumentType.scoreHolder()).suggests(ScoreHolderArgumentType.SUGGESTION_PROVIDER);
-        stats_add.requires(serverCommandSource -> serverCommandSource.hasPermissionLevel(1));
+        stats_add.requires(serverCommandSource -> serverCommandSource.getPermissions().hasPermission(new Permission.Level(PermissionLevel.fromLevel(1))));
         stats_add_owner.onExecute(context -> {
             // Make sure the owner_name is good.
             String owner_name = getPlayerNameFromScoreHolderType(context, "owner");
@@ -417,7 +419,7 @@ public class Commands {
          * @since    0.2.0
          */
         CommandLeaf stats_remove = stats.getChild("remove");
-        stats_remove.requires(serverCommandSource -> serverCommandSource.hasPermissionLevel(1));
+        stats_remove.requires(serverCommandSource -> serverCommandSource.getPermissions().hasPermission(new Permission.Level(PermissionLevel.fromLevel(1))));
         addCustomStatisticSelection(stats_remove, CustomStatisticPertainability.ALL,
                 (context, player, statistic) -> {
                     // Remove the selected stat.
@@ -663,7 +665,7 @@ public class Commands {
         }
 
         // See if player has permission to see this object.
-        if (source.hasPermissionLevel(1) || (player != null && customStatistic.pertains(player.getName().getString(), pertainability)))
+        if (source.getPermissions().hasPermission(new Permission.Level(PermissionLevel.fromLevel(1))) || (player != null && customStatistic.pertains(player.getName().getString(), pertainability)))
             return action.executeWithStatistic(context, player, customStatistic);
 
         // No permissions. Send message and return.
