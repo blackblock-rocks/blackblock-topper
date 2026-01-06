@@ -55,6 +55,8 @@ println("Info: version = " + version)
 
 repositories {
 
+	mavenLocal()
+
 	flatDir {
 		dirs '../mods/'
 	}
