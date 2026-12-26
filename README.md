@@ -23,7 +23,7 @@ have them, since each client fills that from the items it knows by itself.
 | right | takes one | throws one of it away |
 | middle, or with shift | takes a full stack | a middle click leaves it, one with shift does as one without |
 
-- Who may: holders of `blackblock.command.creative`, or operators of level 2 when no permission provider is installed, **and** only
+- Who may: holders of `blackblock.command.creative`, or operators of level 2 while no permission source says otherwise, **and** only
   in creative mode. Both are asked at every click. In another mode the screen shows and gives nothing, and throws nothing away
   either; when the right ends, the next click on an item closes the screen.
 - What it gives is always a new item, without an owner, contents or anything else that somebody's own has.

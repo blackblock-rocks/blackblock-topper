@@ -7,6 +7,7 @@ import net.minecraft.server.permissions.PermissionLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
+import rocks.blackblock.basalt.api.permission.Permissions;
 import rocks.blackblock.basalt.gui.screen.ScreenDefinition;
 import rocks.blackblock.basalt.gui.screen.ScreenMenu;
 import rocks.blackblock.basalt.gui.slot.ButtonSlot;
@@ -16,7 +17,6 @@ import rocks.blackblock.basalt.gui.texture.GuiIcons;
 import rocks.blackblock.basalt.gui.texture.IconTexture;
 import rocks.blackblock.basalt.gui.texture.ScreenTexture;
 import rocks.blackblock.basalt.kept.MissingContent;
-import rocks.blackblock.basalt.permission.Permissions;
 
 /** The items of all modules in sections, for players in creative mode with the right to take them; anybody else only looks. */
 final class CreativeScreen extends BrowseScreen<Catalogue.Entry> {

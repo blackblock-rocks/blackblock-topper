@@ -25,11 +25,11 @@ import net.minecraft.world.item.component.BundleContents;
 import net.minecraft.world.level.GameType;
 import rocks.blackblock.basalt.api.Registrar;
 import rocks.blackblock.basalt.api.test.GameTestOptions;
+import rocks.blackblock.basalt.api.test.TestPermissions;
 import rocks.blackblock.basalt.api.test.WorldTests;
 import rocks.blackblock.basalt.gametest.GameTests;
 import rocks.blackblock.basalt.kept.KeptContent;
 import rocks.blackblock.basalt.kept.MissingContent;
-import rocks.blackblock.basalt.permission.Permissions;
 
 /** That the creative screen gives new items to those who may have them, and nothing to anybody else, whatever they click. */
 final class CreativeTests {
@@ -67,7 +67,7 @@ final class CreativeTests {
 
     private static void command(GameTestHelper helper) {
         Viewer player = Viewer.join(helper, GameType.CREATIVE);
-        UUID id = player.player().getUUID();
+        TestPermissions rights = TestPermissions.of(helper);
         PlayerList players = helper.getLevel().getServer().getPlayerList();
         Supplier<CompletableFuture<Boolean>> tries = () -> {
             CompletableFuture<Boolean> open = new CompletableFuture<>();
@@ -80,12 +80,11 @@ final class CreativeTests {
         WorldTests.finish(helper, tries.get().thenCompose(open -> {
             helper.assertFalse(open, "the command opens nothing for a player without the right, in creative mode either");
             // With other modules the whole of /blackblock is closed to him; whoever may use that has not got this command yet.
-            return WorldTests.withGlobalState(helper, () -> {
-                Permissions.install((source, node) -> source.getPlayer() == null || !source.getPlayer().getUUID().equals(id) ? null : node.equals("blackblock.command.root"));
-                return null;
-            }, none -> tries.get(), none -> Permissions.uninstall());
+            return WorldTests.owningAll(helper, () -> rights.deny(player.player(), "*").allow(player.player(), "blackblock.command.root")).thenCompose(given -> tries.get());
         }).thenCompose(open -> {
             helper.assertFalse(open, "nor for one who may use other commands of the modules");
+            return WorldTests.owningAll(helper, () -> rights.clear(player.player()));
+        }).thenCompose(cleared -> {
             return WorldTests.withGlobalState(helper, () -> {
                 player.op();
                 return null;
