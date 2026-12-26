@@ -292,8 +292,9 @@ final class CreativeTests {
             viewer.click(Section.FOOD.ordinal());
             List<Item> food = viewer.shown(IntStream.range(FIRST, FIRST + CreativeScreen.PAGE));
             helper.assertTrue(food.size() > 10 && food.size() < CreativeScreen.PAGE, "the food is on one page: " + food);
+            helper.assertValueEqual(viewer.title(CreativeScreen.SORT + 1), "Ascending", "the order of a catalogue from its first on");
             viewer.click(CreativeScreen.SORT + 1);
-            helper.assertValueEqual(viewer.title(CreativeScreen.SORT + 1), "Ascending", "the order after a click");
+            helper.assertValueEqual(viewer.title(CreativeScreen.SORT + 1), "Descending", "the order after a click");
             helper.assertValueEqual(viewer.shown(IntStream.range(FIRST, FIRST + CreativeScreen.PAGE)), food.reversed(), "the food the other way round");
             viewer.click(CreativeScreen.SORT + 1, 1, ContainerInput.PICKUP);
 
@@ -302,6 +303,7 @@ final class CreativeTests {
             List<Item> byName = viewer.shown(IntStream.range(FIRST, FIRST + CreativeScreen.PAGE));
             List<String> names = byName.stream().map(item -> Catalogue.current().items(Section.FOOD).stream().filter(entry -> entry.item() == item).findFirst().orElseThrow().name()).toList();
             helper.assertValueEqual(names, names.stream().sorted().toList(), "the food by name");
+            helper.assertValueEqual(viewer.title(CreativeScreen.SORT + 1), "Ascending", "the order from A to Z");
             helper.assertTrue(names.contains("mug of black coffee"), "the names are those clients draw: " + names);
 
             Item popsicle = food.getLast(), other = food.get(3);
@@ -312,6 +314,7 @@ final class CreativeTests {
             used.removeAll(List.of(popsicle, other));
             used.addAll(0, List.of(other, popsicle));
             helper.assertValueEqual(viewer.shown(IntStream.range(FIRST, FIRST + CreativeScreen.PAGE)), used, "the food by how often it was eaten");
+            helper.assertValueEqual(viewer.title(CreativeScreen.SORT + 1), "Descending", "the order from the most eaten on");
             helper.assertValueEqual(IntStream.range(0, SortBy.ITEMS.size()).mapToObj(step -> {
                 viewer.click(CreativeScreen.SORT, 1, ContainerInput.PICKUP);
                 return viewer.title(CreativeScreen.SORT);

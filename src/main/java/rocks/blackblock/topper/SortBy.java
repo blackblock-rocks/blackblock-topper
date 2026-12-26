@@ -60,6 +60,11 @@ enum SortBy {
         return items.stream().map(entry -> new Keyed(entry, key.apply(entry.item()))).sorted(Comparator.comparingInt(Keyed::key)).map(Keyed::entry).toList();
     }
 
+    /** Whether what this puts in front is the least rather than the most, as the first letter and the first of a catalogue are. */
+    boolean ascends() {
+        return this == DEFAULT || this == ALPHABETICAL;
+    }
+
     /** The one after or before this among those a list has. */
     SortBy next(List<SortBy> among, int step) {
         return among.get(Math.floorMod(among.indexOf(this) + step, among.size()));

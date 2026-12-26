@@ -33,7 +33,8 @@ abstract class BrowseScreen<T> extends ScreenProvider implements Pageable<T>, Wi
     private final ScreenTexture background;
     private int page = 1;
     protected SortBy sort = SortBy.DEFAULT;
-    protected boolean ascending;
+    /** Whether the list is shown from its other end. */
+    private boolean reversed;
     private List<T> listed = List.of();
 
     /** @param name what advancements know the screen by */
@@ -73,7 +74,7 @@ abstract class BrowseScreen<T> extends ScreenProvider implements Pageable<T>, Wi
         screen.setCloneSlots(false);
         screen.setBackground(background.with(screen));
         decorate(screen);
-        listed = ascending ? list().reversed() : list();
+        listed = reversed ? list().reversed() : list();
         setPage(page);
         addPagerWidget(screen, PAGER);
         forEachItemOnCurrentPage((thing, index, count) -> show(screen, index, thing));
@@ -128,7 +129,8 @@ abstract class BrowseScreen<T> extends ScreenProvider implements Pageable<T>, Wi
     protected final void addSorting(ScreenDefinition screen, int slot) {
         ButtonSlot by = button(screen, slot, BackgroundType.SMALL, sort.title, GuiIcons.SORT, step -> sort = sort.next(sorts(), step));
         if (sort.icon != null) by.addOverlay(sort.icon);
+        boolean ascending = sort.ascends() != reversed;
         button(screen, slot + 1, BackgroundType.SMALL, ascending ? "Ascending" : "Descending", ascending ? GuiIcons.SORT_ASCENDING : GuiIcons.SORT_DESCENDING,
-            step -> ascending = !ascending);
+            step -> reversed = !reversed);
     }
 }
