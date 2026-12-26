@@ -1,0 +1,7 @@
+{
+  "id": "blackblock_topper",
+  "namespace": "blackblock",
+  "version": "0.7.0-basalt",
+  "name": "Blackblock Topper",
+  "entrypoint": "rocks.blackblock.topper.BlackblockTopper"
+}
