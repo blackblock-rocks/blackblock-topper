@@ -13,10 +13,12 @@ public final class BlackblockTopper implements BasaltModule {
     @Override
     public void register(Registrar registrar) {
         CreativeScreen.prepareAssets();
+        StatisticsScreen.prepareAssets();
         TopperCommands.register();
         ContentEvents.onResourcesReloaded(Catalogue::load);
         CatalogueTests.register(registrar);
         CreativeTests.register(registrar);
+        StatisticsTests.register(registrar);
     }
 
     @Override

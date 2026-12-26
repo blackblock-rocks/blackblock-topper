@@ -41,11 +41,14 @@ final class Catalogue {
     private static final Set<Identifier> TOLD = new HashSet<>();
     private static volatile Catalogue current = new Catalogue(List.of(), Map.of());
 
+    /** Something a screen lists. */
+    sealed interface Shown {}
+
     /** An item with the number that sorts it and its English name in small letters, by which it is sorted as well. */
-    record Entry(Item item, int number, String name) {}
+    record Entry(Item item, int number, String name) implements Shown {}
 
     /** A statistic, the item that stands for it, the key of its name, and that name in English in small letters. */
-    record Statistic(Stat<Identifier> stat, Item icon, String key, String name) {}
+    record Statistic(Stat<Identifier> stat, Item icon, String key, String name) implements Shown {}
 
     private final Map<Section, List<Entry>> sections = new EnumMap<>(Section.class);
     private final List<Entry> all;

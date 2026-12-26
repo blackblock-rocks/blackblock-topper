@@ -31,6 +31,16 @@ have them, since each client fills that from the items it knows by itself.
   of an item whose module is missing is never thrown away, nor is a bundle or box with one in it.
 - The buttons below sort by number, by name, or by what the player did most with an item, and turn the order round.
 
+## The statistics screen
+
+`/bbstats`, or `/bbstats gui`, shows players what they did themselves with the things of the modules. Everybody may. Minecraft's own
+statistics screen cannot show any of it, as clients do not know these statistics.
+
+- One tab has the statistics the modules count, such as the chairs sat in, each with an icon. The other has the items of the
+  creative screen with what Minecraft counts of each: mined, crafted, used, broken, picked up and dropped.
+- A button hides what is still zero. Those beside it sort, items by each of the counts as well, and turn the order round.
+- A click on something says it in chat, as it is at that moment. Nothing can be taken from the screen, in creative mode either.
+
 ## Catalogues
 
 Which items there are to show, and where, each module says in a file of its own, `data/blackblock/catalogue/<module>.json`:
@@ -72,7 +82,9 @@ with all of them. `-PbasaltDir`, `-PcoreDir`, `-PbelongingsDir`, `-PgreeneryDir`
   right to it had ended.
 - A click of a player who may not take things does not empty the hand.
 - Items the mod did not show are there: the flow chest, the shop chest, the marker, the player compass, the lava mug and the Amish
-  beard.
+  beard. So are five statistics: the time spent AFK and asleep, and what was bought and earned in shop chests.
+- Statistics that players make, with `/bbstats stats` and `/bbstats players`, are gone; a scoreboard does the same. What a world has
+  stored of them (`blackblock_custom_stats`) is neither read nor touched.
 - A click made on the list before, which arrives when the next one is there, is ignored.
 
 ## Authors
