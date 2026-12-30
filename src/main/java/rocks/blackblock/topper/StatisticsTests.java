@@ -70,9 +70,13 @@ final class StatisticsTests {
         return slots().filter(slot -> !viewer.menu().getSlot(slot).getItem().isEmpty()).mapToObj(viewer::title).toList();
     }
 
-    /** What the server says of a statistic of this module, which has no names of its own. */
+    private static String name(Identifier statistic) {
+        return Component.translatable("stat." + statistic.toLanguageKey()).getString();
+    }
+
+    /** What the server says of a statistic. */
     private static String line(Identifier statistic, String value) {
-        return "stat." + statistic.toLanguageKey() + ": " + value;
+        return name(statistic) + ": " + value;
     }
 
     private static void command(GameTestHelper helper) {
@@ -177,7 +181,7 @@ final class StatisticsTests {
     private static void said(GameTestHelper helper) {
         looking(helper, viewer -> {
             viewer.player().awardStat(stat(LOGS_STRIPPED), 4);
-            int slot = slots().filter(each -> viewer.title(each).startsWith("stat." + LOGS_STRIPPED.toLanguageKey())).findFirst().orElseThrow();
+            int slot = slots().filter(each -> viewer.title(each).startsWith(name(LOGS_STRIPPED))).findFirst().orElseThrow();
             viewer.told();
             viewer.click(slot);
             helper.assertValueEqual(viewer.told(), List.of(line(LOGS_STRIPPED, "4")), "what the chat says of a statistic, as it is now");
@@ -186,7 +190,7 @@ final class StatisticsTests {
             viewer.player().awardStat(Stats.ITEM_USED.get(first), 2);
             viewer.told();
             viewer.click(StatisticsScreen.slot(0), 1, ContainerInput.PICKUP);
-            helper.assertValueEqual(viewer.told(), List.of(first.getDescriptionId() + " has the following statistics:", "- Times Mined: 0", "- Times Crafted: 0", "- Times Used: 2",
+            helper.assertValueEqual(viewer.told(), List.of(Component.translatable(first.getDescriptionId()).getString() + " has the following statistics:", "- Times Mined: 0", "- Times Crafted: 0", "- Times Used: 2",
                 "- Times Broken: 0", "- Picked Up: 0", "- Dropped: 0"), "what it says of an item");
         });
     }
